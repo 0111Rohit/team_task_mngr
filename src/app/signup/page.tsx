@@ -11,6 +11,7 @@ export default function Signup() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [showPw, setShowPw] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,53 +48,83 @@ export default function Signup() {
   };
 
   return (
-    <div className={styles.wrapper}>
-      <div className={`card ${styles.authCard}`}>
-        <h1 className={styles.title}>Create Account</h1>
-        <p className={styles.subtitle}>Join to manage team tasks</p>
-        
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label htmlFor="name">Full Name</label>
-            <input 
-              type="text" 
-              id="name" 
-              value={name} 
-              onChange={(e) => setName(e.target.value)} 
-              required 
+    <div className={styles.page}>
+      <div className={styles.card}>
+        <div className={styles.brand} aria-hidden="true">
+          <div className={styles.logoMark}>A</div>
+          <div className={styles.logoText}>Team Task Manager</div>
+        </div>
+        <h1 className={styles.title}>Create your account</h1>
+        <p className={styles.subtitle}>Join your workspace to start managing tasks</p>
+
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.row}>
+            <label className={styles.label} htmlFor="name">
+              Full name
+            </label>
+            <input
+              className={styles.input}
+              type="text"
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
               placeholder="John Doe"
+              autoComplete="name"
             />
           </div>
-          <div className="input-group">
-            <label htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
+
+          <div className={styles.row}>
+            <label className={styles.label} htmlFor="email">
+              Email
+            </label>
+            <input
+              className={styles.input}
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
               placeholder="you@example.com"
+              autoComplete="email"
             />
           </div>
-          <div className="input-group">
-            <label htmlFor="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
-              placeholder="••••••••"
-            />
+
+          <div className={styles.row}>
+            <label className={styles.label} htmlFor="password">
+              Password
+            </label>
+            <div className={styles.pwWrap}>
+              <input
+                className={styles.input}
+                type={showPw ? 'text' : 'password'}
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className={styles.pwToggle}
+                onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? 'Hide password' : 'Show password'}
+              >
+                {showPw ? 'Hide' : 'Show'}
+              </button>
+            </div>
           </div>
-          
-          {error && <div className="form-error">{error}</div>}
-          
-          <button type="submit" className={`btn ${styles.submitBtn}`}>Sign Up</button>
+
+          {error && <div className={styles.error}>{error}</div>}
+
+          <button type="submit" className={styles.submit}>
+            Sign up
+          </button>
         </form>
-        
+
         <div className={styles.footer}>
-          Already have an account? <Link href="/login">Sign in</Link>
+          Already have an account? <Link className={styles.link} href="/login">Sign in</Link>
         </div>
       </div>
     </div>

@@ -10,6 +10,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [showPw, setShowPw] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,42 +36,77 @@ export default function Login() {
   };
 
   return (
-    <div className={styles.wrapper}>
-      <div className={`card ${styles.authCard}`}>
-        <h1 className={styles.title}>Welcome Back</h1>
-        <p className={styles.subtitle}>Sign in to manage your tasks</p>
-        
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email" 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
+    <div className={styles.page}>
+      <div className={styles.card}>
+        <div className={styles.brand} aria-hidden="true">
+          <div className={styles.logoMark}>A</div>
+          <div className={styles.logoText}>Team Task Manager</div>
+        </div>
+        <h1 className={styles.title}>Welcome back</h1>
+        <p className={styles.subtitle}>Sign in to manage your team tasks</p>
+
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.row}>
+            <label className={styles.label} htmlFor="email">
+              Email
+            </label>
+            <input
+              className={styles.input}
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
               placeholder="you@example.com"
+              autoComplete="email"
             />
           </div>
-          <div className="input-group">
-            <label htmlFor="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
-              placeholder="••••••••"
-            />
+
+          <div className={styles.row}>
+            <label className={styles.label} htmlFor="password">
+              Password
+            </label>
+            <div className={styles.pwWrap}>
+              <input
+                className={styles.input}
+                type={showPw ? 'text' : 'password'}
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                placeholder="••••••••"
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className={styles.pwToggle}
+                onClick={() => setShowPw((v) => !v)}
+                aria-label={showPw ? 'Hide password' : 'Show password'}
+              >
+                {showPw ? 'Hide' : 'Show'}
+              </button>
+            </div>
           </div>
-          
-          {error && <div className="form-error">{error}</div>}
-          
-          <button type="submit" className={`btn ${styles.submitBtn}`}>Sign In</button>
+
+          <div className={styles.meta}>
+            <label className={styles.remember}>
+              <input type="checkbox" defaultChecked />
+              Remember me
+            </label>
+            <Link className={styles.link} href="/login" onClick={(e) => e.preventDefault()}>
+              Forgot password?
+            </Link>
+          </div>
+
+          {error && <div className={styles.error}>{error}</div>}
+
+          <button type="submit" className={styles.submit}>
+            Sign in
+          </button>
         </form>
-        
+
         <div className={styles.footer}>
-          Don't have an account? <Link href="/signup">Sign up</Link>
+          Don&apos;t have an account? <Link className={styles.link} href="/signup">Sign up</Link>
         </div>
       </div>
     </div>
